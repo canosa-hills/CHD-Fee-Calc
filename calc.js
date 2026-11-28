@@ -28,7 +28,7 @@ var CHD_CONFIG = {
     label: 'Commercial', floor: 15000, feePct: [0.07, 0.10],
     subtypes: {
       cosmetic:  { label: 'Cosmetic changes only',                              rate: [100, 150], cont: [0.10, 0.15], taper: false },
-      buildout:  { label: 'Demo of existing tenant space and new buildout',     rate: [250, 300], cont: [0.10, 0.15], taper: false },
+      buildout:  { label: 'Demo of existing tenant space and new buildout',     rate: [100, 165], cont: [0.10, 0.15], taper: false },
       core:      { label: 'New core and shell with tenant finish',              rate: [300, 400], cont: [0.05, 0.10], taper: true }
     }
   },
