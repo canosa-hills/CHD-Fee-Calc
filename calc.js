@@ -207,25 +207,65 @@ function chdSfForBudget(type, subKey, scopeKey, budget) {
   root.querySelectorAll('[data-type]').forEach(function (b) {
     b.addEventListener('click', function () { onType(b.getAttribute('data-type')); });
   });
+  // Size and budget are linked: budget = size x construction rate, where the rate is the
+  // midpoint of the selected range. Placeholder choice; confirm with Sam.
+  function midRate() {
+    var r = chdResolve(state.type, state.sub, state.scope);
+    return r ? (r.rate[0] + r.rate[1]) / 2 : null;
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function setSize(v) { $('size-range').value = v; $('size-num').value = v; }
+  function setBudget(v) { $('budget-range').value = v; $('budget-num').value = v; }
+
+  function linkFromSize(sf) {
+    var m = midRate();
+    if (!m || !(sf > 0)) return;
+    setBudget(Math.round(sf * m / 5000) * 5000);
+  }
+  function linkFromBudget(b) {
+    var m = midRate();
+    if (!m || !(b > 0)) return;
+    setSize(clamp(Math.round(b / m / 50) * 50, 100, 200000));
+  }
+
   $('sub').addEventListener('change', function () {
     state.sub = this.value || null;
     if (state.type !== 'residential') {
       state.scope = state.sub; // commercial and aviation: the subtype is the rate choice
     }
+    linkFromSize(Number($('size-num').value));
     refresh();
   });
   $('scope').addEventListener('change', function () {
     state.scope = this.value || null;
+    linkFromSize(Number($('size-num').value));
     refresh();
   });
-  function syncPair(rangeId, numId) {
-    $(rangeId).addEventListener('input', function () { $(numId).value = this.value; refresh(); });
-    $(numId).addEventListener('input', function () {
-      var v = Number(this.value);
-      if (v >= Number($(rangeId).min) && v <= Number($(rangeId).max)) $(rangeId).value = v;
-      refresh();
-    });
-  }
-  syncPair('size-range', 'size-num');
-  syncPair('budget-range', 'budget-num');
+
+  $('size-range').addEventListener('input', function () {
+    var v = Number(this.value);
+    $('size-num').value = v;
+    linkFromSize(v);
+    refresh();
+  });
+  $('size-num').addEventListener('input', function () {
+    var v = Number(this.value);
+    if (!(v > 0)) return;
+    if (v >= Number($('size-range').min) && v <= Number($('size-range').max)) $('size-range').value = v;
+    linkFromSize(v);
+    refresh();
+  });
+  $('budget-range').addEventListener('input', function () {
+    var v = Number(this.value);
+    $('budget-num').value = v;
+    linkFromBudget(v);
+    refresh();
+  });
+  $('budget-num').addEventListener('input', function () {
+    var v = Number(this.value);
+    if (!(v > 0)) return;
+    if (v >= Number($('budget-range').min) && v <= Number($('budget-range').max)) $('budget-range').value = v;
+    linkFromBudget(v);
+    refresh();
+  });
 })();
