@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Construction Cost Estimator Tool | Canosa Hills Design</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="chd-fee-calc" class="chd-calc">
+
+<h2>Planning estimate: construction cost and design fee</h2>
+<p class="intro">Choose a project type, then adjust the size and scope. Results are ranges for early planning, not a bid or a quote.</p>
+
+<div class="panel">
+  <span class="lbl" id="type-label">1. Project type</span>
+  <div class="types" role="group" aria-labelledby="type-label">
+    <button type="button" data-type="residential" aria-pressed="false">Residential</button>
+    <button type="button" data-type="commercial" aria-pressed="false">Commercial</button>
+    <button type="button" data-type="aviation" aria-pressed="false">Aviation</button>
+  </div>
+
+  <div class="field hidden" id="sub-wrap">
+    <label class="lbl" for="sub">2. What kind of project?</label>
+    <select id="sub"></select>
+    <div class="hint" id="sub-hint"></div>
+  </div>
+
+  <div class="field hidden" id="scope-wrap">
+    <label class="lbl" for="scope" id="scope-label">3. Scope</label>
+    <select id="scope"></select>
+    <div class="hint" id="scope-hint"></div>
+  </div>
+
+  <div class="field hidden" id="size-wrap">
+    <label class="lbl" for="size-num">4. Size (square feet)</label>
+    <div class="row">
+      <input type="range" id="size-range" min="100" max="50000" step="50" value="2000" aria-label="Size slider, square feet">
+      <input type="number" id="size-num" min="100" max="200000" step="50" value="2000" aria-label="Size, square feet">
+    </div>
+  </div>
+
+  <div class="field hidden" id="budget-wrap">
+    <label class="lbl" for="budget-num">5. Construction budget (optional)</label>
+    <div class="row">
+      <input type="range" id="budget-range" min="50000" max="10000000" step="25000" value="1000000" aria-label="Budget slider, dollars">
+      <input type="number" id="budget-num" min="0" step="5000" placeholder="Leave blank" aria-label="Construction budget, dollars">
+    </div>
+    <div class="hint">Enter a budget to see how much space it could support at the same scope.</div>
+  </div>
+</div>
+
+<div class="panel hidden" id="results-panel" aria-live="polite">
+  <h3 style="margin-top:0">Your planning range</h3>
+  <div class="results" id="results"></div>
+  <div id="budget-out" class="warn hidden"></div>
+  <a class="go" id="email-btn" href="#" role="button">Email me this estimate</a>
+</div>
+
+<div class="panel notes">
+  <h3 style="margin-top:0">What this estimate covers</h3>
+  <p>The construction cost, design fee and contingency above are early planning ranges. Actual fees and costs may vary based on project complexity and other factors, including regulatory requirements, unforeseen as-built conditions, site conditions, schedule, and the scope agreed in your contract.</p>
+  <p><strong>Not included:</strong></p>
+  <ul>
+    <li>Permit and plan review fees</li>
+    <li>Furniture, fixtures and equipment (FF&amp;E)</li>
+    <li>Landlord charges and work-letter fees</li>
+    <li>Airport-related charges, badging and airport review fees</li>
+    <li>Commercial kitchen designer fees</li>
+    <li>Change orders and owner-requested changes after design begins</li>
+  </ul>
+  <p>To get a number for your project, <a href="https://canosahills.com/connect-with-us/">request a consultation</a>.</p>
+</div>
+
+</div>
+
+<script src="calc.js"></script>
+</body>
+</html>
