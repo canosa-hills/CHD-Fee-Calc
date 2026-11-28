@@ -1,9 +1,44 @@
+/* Site chrome: matches canosahills.com (Fewer theme) */
 body {
   margin: 0;
-  padding: 1.5rem 1rem;
   background: #ffffff;
+  color: #272727;
+  font-family: 'Book Antiqua', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
 }
 
+.site-header { border-bottom: 1px solid #406325; padding: 1rem 1.5rem; }
+.header-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand img { display: block; width: 170px; height: auto; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+.site-nav a { font-family: 'Albert Sans', Arial, sans-serif; color: #406325; text-decoration: none; font-size: .95rem; }
+.site-nav a:hover { text-decoration: underline; color: #172f04; }
+.site-nav a[aria-current="page"] { color: #172f04; font-weight: 600; text-decoration: underline; }
+
+.site-main { padding: 2rem 1.25rem 1rem; }
+
+.site-footer { border-top: 1px solid #406325; padding: 1.5rem; margin-top: 2rem; font-size: .95rem; }
+.footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.site-footer a { color: #406325; }
+.site-footer p { margin: 0; }
+
+.page-actions { max-width: 760px; margin: 1.5rem auto 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn-primary, .btn-secondary {
+  font-family: 'Albert Sans', Arial, sans-serif;
+  font-size: 1rem;
+  padding: .75rem 1.2rem;
+  border-radius: 4px;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary { background: #406325; color: #ffffff; }
+.btn-primary:hover { background: #172f04; }
+.btn-secondary { border: 2px solid #406325; color: #172f04; background: #ffffff; }
+.btn-secondary:hover { background: #e8efe3; }
+.btn-primary:focus-visible, .btn-secondary:focus-visible, .site-nav a:focus-visible { outline: 3px solid #172f04; outline-offset: 2px; }
+
+/* Calculator */
 #chd-fee-calc, #chd-fee-calc * { box-sizing: border-box; }
 #chd-fee-calc { font-family: 'Book Antiqua', 'Palatino Linotype', Palatino, Georgia, serif; color: #272727; max-width: 760px; margin: 0 auto; line-height: 1.5; }
 #chd-fee-calc h2, #chd-fee-calc h3, #chd-fee-calc .lbl { font-family: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif; color: #172f04; }
@@ -37,4 +72,6 @@ body {
 @media (max-width: 560px) {
   #chd-fee-calc .types { grid-template-columns: 1fr; }
   #chd-fee-calc .row { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .site-nav { gap: .75rem; }
 }
