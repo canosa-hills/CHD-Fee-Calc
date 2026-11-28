@@ -3,9 +3,9 @@ var CHD_CONFIG = {
   residential: {
     label: 'Residential', floor: 5000, feePct: [0.07, 0.13],
     scopes: {
-      simple:   { label: 'Simple remodel, no plumbing changes',                  rate: [120, 180] },
-      moderate: { label: 'Moderate remodel or new work',                         rate: [180, 260] },
-      full:     { label: 'Full gut with plumbing and structural changes',        rate: [260, 350] }
+      simple:   { label: 'Simple: reuse an existing structure, no exterior changes',              rate: [120, 180] },
+      moderate: { label: 'Moderate: reuse parts of an existing structure and some new',           rate: [180, 260] },
+      full:     { label: 'Advanced: all new with little or no reuse of existing structure',       rate: [260, 350] }
     },
     subtypes: {
       sf_remodel:     { label: 'Single family: remodel (no new foundation, no exterior changes)', cont: [0.10, 0.15] },
